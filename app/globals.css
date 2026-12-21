@@ -3,3 +3,225 @@
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
 }
+
+/* Original purple / blue / cyan neon-obsidian motion utilities */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 220% 220%;
+  animation: gradient-shift 5.5s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.2s ease-in-out infinite;
+}
+
+@keyframes float-terminal {
+  0%,
+  100% {
+    transform: translateX(50%) translateY(0px);
+  }
+  50% {
+    transform: translateX(50%) translateY(-9px);
+  }
+}
+
+.animate-float-terminal {
+  animation: float-terminal 6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(54, 226, 161, 0.72), 0 0 8px #36e2a1;
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(54, 226, 161, 0), 0 0 10px #36e2a1;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(54, 226, 161, 0), 0 0 8px #36e2a1;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+@keyframes pulse-glow-purple {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(137, 108, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(40, 218, 250, 0.55), 0 0 14px rgba(156, 107, 255, 0.45);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow-purple 3.6s ease-in-out infinite;
+}
+
+@keyframes blink-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.code-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: #28dafa;
+  box-shadow: 0 0 8px rgba(40, 218, 250, 0.8);
+  animation: blink-cursor 1.05s steps(1) infinite;
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker-marquee {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: ticker-marquee 26s linear infinite;
+}
+
+.animate-ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes portrait-aura {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(72, 105, 255, 0.4), 0 0 45px rgba(103, 75, 255, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(40, 218, 250, 0.48), 0 0 60px rgba(156, 107, 255, 0.35);
+  }
+}
+
+.animate-portrait-aura {
+  animation: portrait-aura 4.5s ease-in-out infinite;
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 4.2s ease-in-out infinite;
+}
+
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: btn-shimmer 0.85s ease forwards;
+}
+
+/* Smooth glass sheen sweep over project card images */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(163, 116, 255, 0.16) 38%,
+    rgba(40, 218, 250, 0.24) 50%,
+    transparent 70%
+  );
+  transform: translateX(-135%) skewX(-18deg);
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .card-sheen::after {
+  transform: translateX(240%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-flow,
+  .animate-float-slow,
+  .animate-float-terminal,
+  .animate-pulse-dot,
+  .animate-pulse-glow,
+  .animate-ticker-marquee,
+  .animate-portrait-aura,
+  .animate-orb-breathe,
+  .code-cursor {
+    animation: none !important;
+  }
+}
