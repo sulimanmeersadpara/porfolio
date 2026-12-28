@@ -1,135 +1,121 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
 import { developerProfile, navigationSections } from "../data/portfolioData";
 
-export default function Navbar({ activeSection, scrollProgress, onNavigate }) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-  const handleNav = (id) => {
-    setMenuOpen(false);
-    onNavigate(id);
-  };
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setActive(current.target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="glass-panel mx-auto flex max-w-[1380px] items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
-        {/* Brand */}
-        <button
-          type="button"
-          onClick={() => handleNav("home")}
-          className="group flex min-w-0 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-left sm:gap-3"
-          aria-label="Muhammad Suliman Meer, return to top"
+    <header className="sticky top-0 z-40 border-b border-line bg-void">
+      <div className="shell flex h-[72px] items-center justify-between gap-4">
+        <a
+          href="#home"
+          onClick={() => setMenuOpen(false)}
+          className="flex min-h-11 min-w-0 items-center gap-3"
         >
-          <div className="relative flex h-9 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#9c6bff]/30 bg-[#080a24]/80 p-1 transition-colors group-hover:border-[#28dafa]/60 sm:h-10 sm:w-14">
-            <Image
-              src={developerProfile.logo}
-              alt="MSM logo"
-              width={120}
-              height={50}
-              className="h-auto w-full object-contain"
-              priority
-            />
-          </div>
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate font-[family-name:var(--font-display)] text-sm font-bold tracking-tight text-[#f3f1ff] sm:text-base">
-              {developerProfile.shortName}
-            </span>
-            <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-[#28dafa]">
-              Full Stack · TS Ventures
-            </span>
-          </div>
-        </button>
+          <Image
+            src={developerProfile.logo}
+            alt=""
+            width={1238}
+            height={515}
+            sizes="64px"
+            className="h-auto w-14 shrink-0"
+          />
+          <span className="truncate text-[17px] font-semibold tracking-tight">
+            {developerProfile.shortName}
+          </span>
+        </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-          {navigationSections.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                aria-current={isActive ? "location" : undefined}
-                className={`relative cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium tracking-wide transition-all ${
-                  isActive
-                    ? "bg-[linear-gradient(110deg,#9c6bff,#6655ff)] text-white shadow-[0_0_20px_rgba(117,87,255,0.45)]"
-                    : "text-[#c9c6dc] hover:bg-white/[0.05] hover:text-white"
-                }`}
-              >
-                <span className="mr-1.5 font-mono text-[10px] opacity-65">{item.index}</span>
-                {item.label}
-              </button>
-            );
-          })}
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+          {navigationSections.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={active === item.id ? "location" : undefined}
+              className={`relative py-3 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:bg-cyan after:transition-transform after:duration-300 ${
+                active === item.id
+                  ? "text-ink after:scale-x-100"
+                  : "text-muted after:scale-x-0 hover:text-ink"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <a
             href={developerProfile.cvPath}
             download="SulimanMeerCV.pdf"
-            className="hidden items-center gap-2 rounded-xl bg-[linear-gradient(110deg,#9c6bff,#6655ff)] px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_22px_rgba(117,87,255,0.4)] transition hover:brightness-110 sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2.5 rounded-full bg-ink px-5 text-[15px] font-semibold text-void transition-colors hover:bg-cyan sm:inline-flex"
           >
-            <FaDownload className="text-[11px]" />
+            <FaDownload aria-hidden="true" className="text-xs" />
             Download CV
           </a>
-
           <button
             type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="grid size-10 cursor-pointer place-items-center rounded-xl border border-[#9c6bff]/35 bg-[#0e0e27]/85 text-[#c7b3ff] transition hover:border-[#28dafa] hover:text-white lg:hidden"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid size-11 cursor-pointer place-items-center rounded-full border border-line text-lg lg:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            {menuOpen ? <FaTimes /> : <FaBars />}
+            {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Continuous Scroll Progress Bar */}
-      <div className="mx-auto mt-1.5 max-w-[1340px] px-2">
-        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]">
-          <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#9c6bff,#6655ff,#28dafa)] transition-[width] duration-75"
-            style={{ width: `${Math.round(scrollProgress * 100)}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="glass-panel-strong mx-auto mt-2 flex max-w-[1380px] flex-col gap-1 rounded-2xl p-3 lg:hidden">
-          {navigationSections.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-72px)] overflow-y-auto border-b border-line bg-void lg:hidden"
+        >
+          <div className="shell flex flex-col pb-8 pt-2">
+            {navigationSections.map((item) => (
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-xl px-4 text-left text-sm font-medium transition ${
-                  isActive
-                    ? "bg-[linear-gradient(110deg,#9c6bff,#6655ff)] text-white"
-                    : "text-[#dbd8eb] hover:bg-white/[0.06]"
-                }`}
+                href={`#${item.id}`}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-line py-4 text-2xl font-medium tracking-tight"
               >
-                <span>{item.label}</span>
-                <span className="font-mono text-xs opacity-70">{item.index}</span>
-              </button>
-            );
-          })}
-          <a
-            href={developerProfile.cvPath}
-            download="SulimanMeerCV.pdf"
-            onClick={() => setMenuOpen(false)}
-            className="mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#28dafa]/35 bg-[#28dafa]/10 px-4 text-sm font-semibold text-[#28dafa]"
-          >
-            <FaDownload className="text-xs" />
-            Download CV
-          </a>
-        </div>
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={developerProfile.cvPath}
+              download="SulimanMeerCV.pdf"
+              onClick={() => setMenuOpen(false)}
+              className="btn btn-primary mt-6"
+            >
+              <FaDownload aria-hidden="true" className="text-sm" />
+              Download CV
+            </a>
+          </div>
+        </nav>
       )}
     </header>
   );

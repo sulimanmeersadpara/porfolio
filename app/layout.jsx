@@ -1,28 +1,16 @@
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-hanken",
   display: "swap",
 });
 
 export const metadata = {
-  title: "Muhammad Suliman Meer — Full Stack Developer & Cloud Deployment Engineer",
+  title: "Muhammad Suliman Meer | Full Stack Developer",
   description:
-    "Interactive 3D developer portfolio of Muhammad Suliman Meer — Full Stack Developer specializing in Python, Django, FastAPI, Next.js, React, codebase engineering, and Hostinger/Cloudflare/SiteGround deployments.",
+    "Portfolio of Muhammad Suliman Meer, a Full Stack Developer in Lahore working with Python, Django, FastAPI, Next.js and React, from database design and REST APIs to hosting and DNS.",
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -32,11 +20,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} [scrollbar-color:#6850ef_#050510] [scrollbar-width:thin]`}
-    >
-      <body className="m-0 overflow-x-hidden bg-[#050510] font-sans text-[#f3f1ff] antialiased selection:bg-[#765bff] selection:text-white">
+    <html lang="en" className={hanken.variable}>
+      <body className="m-0 overflow-x-clip bg-void font-sans text-ink antialiased selection:bg-indigo selection:text-white">
         {children}
       </body>
     </html>

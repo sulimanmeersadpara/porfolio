@@ -75,12 +75,11 @@ export const developerProfile = {
 };
 
 export const navigationSections = [
-  { id: "home", label: "Intro", index: "01" },
-  { id: "about", label: "About", index: "02" },
-  { id: "skills", label: "Stack", index: "03" },
-  { id: "projects", label: "Projects", index: "04" },
-  { id: "experience", label: "Journey", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "projects", label: "Work" },
+  { id: "skills", label: "Expertise" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const skillCategories = [

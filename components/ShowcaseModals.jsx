@@ -1,93 +1,63 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { FaExternalLinkAlt, FaLayerGroup, FaTimes } from "react-icons/fa";
+import { FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 
 export default function ShowcaseModals({ site, onClose }) {
+  const dialogRef = useRef(null);
+
   useEffect(() => {
     if (!site) return;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [site, onClose]);
+    dialogRef.current?.showModal();
+    window.dispatchEvent(new CustomEvent("dialog-toggle", { detail: true }));
+    return () => window.dispatchEvent(new CustomEvent("dialog-toggle", { detail: false }));
+  }, [site]);
 
   if (!site) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onClick={(event) => event.target === dialogRef.current && dialogRef.current.close()}
       aria-labelledby="modal-site-title"
-      onClick={onClose}
+      data-lenis-prevent
+      className="m-auto max-h-[92svh] w-[min(1080px,calc(100vw-2rem))] max-w-none overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-0 text-ink"
     >
-      <div
-        className="glass-panel-strong relative w-full max-w-4xl overflow-hidden rounded-3xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#28dafa]/35 bg-[#28dafa]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#28dafa]">
-              <FaLayerGroup className="text-[10px]" />
-              {site.companyName}
-            </span>
-            <span className="rounded-full border border-[#9c6bff]/35 bg-[#9c6bff]/10 px-3 py-1 font-mono text-[11px] text-[#c9b6ff]">
-              Maintained &amp; Enhanced · Existing Codebase
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close preview"
-            className="grid size-9 cursor-pointer place-items-center rounded-xl border border-white/15 bg-white/5 text-[#d7d3ee] transition hover:border-[#28dafa] hover:text-white"
-          >
-            <FaTimes />
-          </button>
-        </div>
-
-        {/* Image Preview */}
-        <div className="relative aspect-[16/9] w-full bg-[#060717]">
-          <Image
-            src={site.image}
-            alt={`${site.name} screenshot`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 896px"
-            className="object-cover object-top"
-            unoptimized
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080a1d] to-transparent" />
-        </div>
-
-        {/* Details */}
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#28dafa]">
-              {site.domain} · {site.region}
-            </p>
-            <h3
-              id="modal-site-title"
-              className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-white sm:text-3xl"
-            >
-              {site.name}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#c9c6dc]">
-              {site.contribution}
-            </p>
-          </div>
-          <a
-            href={site.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(110deg,#9c6bff,#6655ff)] px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(117,87,255,0.45)] transition hover:brightness-110"
-          >
-            Visit Live Site <FaExternalLinkAlt className="text-xs" />
-          </a>
-        </div>
+      <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <p className="text-[15px] text-muted">Maintained at {site.companyName}</p>
+        <button
+          type="button"
+          onClick={() => dialogRef.current.close()}
+          aria-label="Close preview"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:border-cyan hover:text-cyan"
+        >
+          <FaTimes aria-hidden="true" />
+        </button>
       </div>
-    </div>
+      <Image
+        src={site.image}
+        alt={`${site.name} website`}
+        width={1900}
+        height={888}
+        sizes="(max-width: 1100px) 100vw, 1080px"
+        className="h-auto w-full"
+      />
+      <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <h3 id="modal-site-title" className="title-lg">
+            {site.name}
+          </h3>
+          <p className="mt-2 text-[15px] text-cyan">
+            {site.sector}, {site.region}
+          </p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">{site.contribution}</p>
+        </div>
+        <a href={site.url} target="_blank" rel="noreferrer" className="btn btn-primary">
+          Visit live site <FaExternalLinkAlt aria-hidden="true" className="text-xs" />
+        </a>
+      </div>
+    </dialog>
   );
 }
