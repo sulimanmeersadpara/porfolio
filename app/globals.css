@@ -1,5 +1,101 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-void: #050510;
+  --color-obsidian: #080a24;
+  --color-violet-glow: #9c6bff;
+  --color-indigo-core: #6655ff;
+  --color-cyan-pulse: #28dafa;
+  --color-emerald-live: #36e2a1;
+}
+
+@layer base {
+  html {
+    background-color: #050510;
+    color: #f3f1ff;
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+/* Architectural subtle blueprint grid & ambient vignette */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(132, 114, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 114, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Signature violet -> cyan gradient text */
+.text-brand-gradient {
+  background: linear-gradient(96deg, #b894ff 0%, #6d7cff 48%, #28dafa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle luxury glass surface — high-contrast readability over 3D world */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(11, 12, 30, 0.88), rgba(6, 7, 20, 0.93));
+  border: 1px solid rgba(152, 128, 255, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 20px 50px rgba(2, 3, 12, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(145deg, rgba(13, 14, 36, 0.94), rgba(6, 7, 20, 0.97));
+  border: 1px solid rgba(155, 130, 255, 0.36);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 26px 70px rgba(3, 4, 15, 0.78),
+    0 0 36px rgba(102, 85, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050510;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9c6bff, #28dafa);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
