@@ -11,6 +11,7 @@ export default function BlogsApiManagementPage() {
       projectId="blogs-api-management"
       intro="A blog platform that pairs a public reading experience with an API, an admin panel, and tools for managing written content."
       storyTitle="A content workflow with separate responsibilities"
+      image="/blogs.png"
       previewTitle="The blog list endpoint in Django REST Framework"
       steps={[
         {

@@ -117,7 +117,7 @@ export const skillCategories = [
     id: "databases",
     title: "Databases",
     subtitle: "Relational schema design & query optimization",
-    accent: "#6655ff",
+    accent: "#2563eb",
     items: ["PostgreSQL", "MySQL", "SQLite"],
   },
   {
@@ -149,30 +149,11 @@ export const skillCategories = [
 
 export const builtProjects = [
   {
-    id: "sulli-shopping-center",
-    number: "01",
-    title: "Sulli Shopping Center",
-    category: "Full-Stack E-Commerce Platform · FYP",
-    role: "Built End-to-End",
-    summary:
-      "Complete multi-role e-commerce platform with size & colour product variants, search & filtering, city/postal-code delivery calculation, staff permission dashboards, and checkout.",
-    stack: ["Django", "React", "PostgreSQL", "Google OAuth", "JazzCash (Sandbox)"],
-    image: "/sulli_home_page_with_products_and_filtrations.png",
-    thumbnail: "/sulli.png",
-    liveUrl: "https://sullimeer.pythonanywhere.com/",
-    caseStudyUrl: "/projects/sulli-shopping-center",
-    highlights: [
-      "Variant-level pricing, stock & image management",
-      "Role-based employee permissions & order fulfilment",
-      "OTP registration, Google OAuth & order confirmation emails",
-    ],
-  },
-  {
     id: "vogue-fix-my-motor",
-    number: "02",
+    number: "01",
     title: "Vogue Fix My Motor",
     category: "UK Automotive Business Platform",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Production website for a UK-based automotive service business in Grays, Essex featuring dynamic content, vehicle registration lookup, and free quote capture.",
     stack: ["Next.js", "Tailwind CSS", "API Integration"],
@@ -188,10 +169,10 @@ export const builtProjects = [
   },
   {
     id: "vogue-mercedes-engines",
-    number: "03",
+    number: "02",
     title: "Vogue Mercedes Engines",
     category: "Engine Service Centre Platform",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Dedicated Mercedes-Benz engine service centre platform combining vehicle registration search, repair booking, and customer management workflows.",
     stack: ["Next.js", "Tailwind CSS", "API Integration"],
@@ -207,10 +188,10 @@ export const builtProjects = [
   },
   {
     id: "vogue-vans",
-    number: "04",
+    number: "03",
     title: "Vogue Vans",
     category: "Commercial Van Sales & Maintenance",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Commercial van sales and maintenance platform unifying engine sales, MOT diagnostics, and service booking under a clean digital storefront.",
     stack: ["Next.js", "Tailwind CSS", "API Integration"],
@@ -226,10 +207,10 @@ export const builtProjects = [
   },
   {
     id: "range-rover-repairs",
-    number: "05",
+    number: "04",
     title: "Range Rover Repairs",
     category: "Vehicle Repair & Tracking Platform",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Specialist Range Rover repair and maintenance platform enabling customers to explore diagnostics, book services, and track repair progress.",
     stack: ["Next.js", "Tailwind CSS", "API Integration"],
@@ -245,15 +226,15 @@ export const builtProjects = [
   },
   {
     id: "blogs-api-management",
-    number: "06",
+    number: "05",
     title: "Blogs API Management",
     category: "Headless CMS & Editorial API",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Django REST Framework blog platform with structured JSON API endpoints, gallery media support, admin panel, and content management workflow.",
     stack: ["Django", "Django REST Framework", "Python", "PostgreSQL"],
-    image: "/blogs.png",
-    thumbnail: "/blogs.png",
+    image: "/blogs-live.png",
+    thumbnail: "/blogs-live.png",
     liveUrl: "https://voguefixmymotor.co.uk/blog",
     caseStudyUrl: "/projects/blogs-api-management",
     highlights: [
@@ -264,10 +245,10 @@ export const builtProjects = [
   },
   {
     id: "image-gallery",
-    number: "07",
+    number: "06",
     title: "Image Gallery App",
     category: "Searchable Media Interface",
-    role: "Built End-to-End",
+    role: "Full Stack Developer",
     summary:
       "Personal responsive photo gallery web application featuring real-time name search, category browsing, and clean grid presentation.",
     stack: ["React", "Tailwind CSS", "Responsive UI"],
@@ -279,6 +260,25 @@ export const builtProjects = [
       "Instant search & category-based photo filtering",
       "Clean responsive card grid across screen sizes",
       "Fast client-side state & lightweight rendering",
+    ],
+  },
+  {
+    id: "sulli-shopping-center",
+    number: "07",
+    title: "Sulli Shopping Center",
+    category: "Full-Stack E-Commerce Platform · FYP",
+    role: "Full Stack Developer",
+    summary:
+      "Complete multi-role e-commerce platform with size & colour product variants, search & filtering, city/postal-code delivery calculation, staff permission dashboards, and checkout.",
+    stack: ["Django", "React", "PostgreSQL", "Google OAuth", "JazzCash (Sandbox)"],
+    image: "/sulli_home_page_with_products_and_filtrations.png",
+    thumbnail: "/sulli.png",
+    liveUrl: "https://sullimeer.pythonanywhere.com/",
+    caseStudyUrl: "/projects/sulli-shopping-center",
+    highlights: [
+      "Variant-level pricing, stock & image management",
+      "Role-based employee permissions & order fulfilment",
+      "OTP registration, Google OAuth & order confirmation emails",
     ],
   },
 ];
@@ -298,7 +298,7 @@ export const contributedSitesByCompany = [
         name: "TS Ventures",
         sector: "Marketing & Software Partner",
         region: "PK · US · CA",
-        image: "/sides-worked/tsventures/tsventures.org.png",
+        image: "/sides-worked/tsventures/tsventures-home.png",
         url: "https://tsventures.org",
         contribution:
           "Maintained & updated company web platform, interactive sections, UI refinements, and production deployment configuration.",

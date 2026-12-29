@@ -26,7 +26,7 @@ export default function CaseStudy({
           <Link href="/#projects" className="text-link">
             <FaArrowLeft aria-hidden="true" className="text-sm text-cyan" /> All projects
           </Link>
-          <Link href="/" className="hidden font-semibold tracking-tight hover:text-cyan sm:block">
+          <Link href="/" className="hidden min-h-11 items-center font-semibold tracking-tight hover:text-cyan sm:inline-flex">
             {developerProfile.shortName}
           </Link>
         </div>
@@ -34,7 +34,7 @@ export default function CaseStudy({
 
       <main>
         <section className="shell pt-14 lg:pt-24">
-          <p className="text-[17px] text-violet">{project.category}</p>
+          <p className="text-[17px] text-brand-soft">{project.category}</p>
           <h1 className="mt-4 max-w-6xl text-[clamp(2.6rem,7.4vw,6.75rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-white">
             {project.title}
           </h1>
@@ -81,7 +81,7 @@ export default function CaseStudy({
           <h2 className="title-xl max-w-5xl">{storyTitle}</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 lg:mt-16">
             {steps.map((step) => (
-              <li key={step.title} className="border-t-2 border-indigo pt-5">
+              <li key={step.title} className="border-t-2 border-brand pt-5">
                 <h3 className="text-2xl font-semibold tracking-tight">{step.title}</h3>
                 <p className="mt-3 text-[17px] leading-relaxed text-muted">{step.text}</p>
               </li>
@@ -106,11 +106,11 @@ export default function CaseStudy({
 
         <Link
           href={next.caseStudyUrl}
-          className="block bg-indigo text-white transition-colors hover:bg-[#5442f0]"
+          className="block bg-surface transition-colors hover:bg-raised"
         >
           <div className="shell flex items-end justify-between gap-6 py-14 lg:py-20">
             <div>
-              <p className="text-[17px]">Next project</p>
+              <p className="text-[17px] text-cyan">Next project</p>
               <p className="title-xl mt-3">{next.title}</p>
             </div>
             <FaArrowRight aria-hidden="true" className="mb-2 shrink-0 text-3xl lg:text-5xl" />

@@ -21,7 +21,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={hanken.variable}>
-      <body className="m-0 overflow-x-clip bg-void font-sans text-ink antialiased selection:bg-indigo selection:text-white">
+      <body className="m-0 overflow-x-clip bg-void font-sans text-ink antialiased selection:bg-brand selection:text-white">
         {children}
       </body>
     </html>

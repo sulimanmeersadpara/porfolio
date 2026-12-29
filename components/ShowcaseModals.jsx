@@ -26,7 +26,7 @@ export default function ShowcaseModals({ site, onClose }) {
       className="m-auto max-h-[92svh] w-[min(1080px,calc(100vw-2rem))] max-w-none overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-0 text-ink"
     >
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <p className="text-[15px] text-muted">Maintained at {site.companyName}</p>
+        <p className="text-[15px] text-muted">{site.domain}</p>
         <button
           type="button"
           onClick={() => dialogRef.current.close()}

@@ -192,7 +192,7 @@ export default function SulliShoppingCenterPage() {
         </p>
         <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {dataModel.map((entry) => (
-            <div key={entry.title} className="border-t-2 border-indigo pt-4">
+            <div key={entry.title} className="border-t-2 border-brand pt-4">
               <dt className="text-xl font-semibold tracking-tight">{entry.title}</dt>
               <dd className="mt-2 text-[15px] leading-relaxed text-muted">{entry.text}</dd>
             </div>
