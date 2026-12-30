@@ -18,7 +18,7 @@ export const developerProfile = {
   portrait: "/48924a81-ffc2-4e42-9548-9d5d96a81a23.png",
   logo: "/logo.png",
   heroIntro:
-    "I engineer full-stack web applications with Python, Django, FastAPI, Next.js, and React — from database architecture and REST APIs to production hosting, Cloudflare DNS, and polished user interfaces.",
+    "I can take your website from idea to live, handling every task myself: database, backend and APIs in Python, Django or FastAPI, frontend in Next.js and React, then Docker, hosting, domain and SSL. I also put AI tools to full use, so the work moves faster.",
   aboutHeadline: "Turning complex requirements into reliable web systems.",
   aboutParagraphs: [
     "I am a Computer Science graduate and Full Stack Developer who builds and maintains production web applications from backend logic to responsive frontend interfaces.",
@@ -99,16 +99,16 @@ export const skillCategories = [
   },
   {
     id: "hosting",
-    title: "Deployment, Hosting & Domains",
-    subtitle: "Production infrastructure, DNS management & SSL",
+    title: "Docker, Hosting & Domains",
+    subtitle: "Containers, production deployment, DNS & SSL",
     accent: "#36e2a1",
     highlight: true,
     items: [
+      "Docker",
       "Hostinger",
       "Cloudflare",
       "SiteGround",
       "Vercel",
-      "Docker",
       "DNS & Nameservers",
       "SSL / TLS & Domains",
     ],
@@ -137,13 +137,18 @@ export const skillCategories = [
       "Git",
       "GitHub",
       "Postman",
-      "GitHub Copilot",
-      "Cursor AI",
       "OOP",
       "DSA",
       "Problem Solving",
       "Team Collaboration",
     ],
+  },
+  {
+    id: "ai",
+    title: "AI-Powered Development",
+    subtitle: "I use AI tools fully in my daily work, and check what they produce",
+    accent: "#28dafa",
+    items: ["GitHub Copilot", "Cursor AI", "AI-Assisted Coding", "AI Debugging", "Prompt Writing"],
   },
 ];
 

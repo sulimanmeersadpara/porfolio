@@ -26,9 +26,10 @@ const skillLayout = [
   ["backend", "xl:col-span-4"],
   ["frontend", "xl:col-span-4"],
   ["databases", "xl:col-span-4"],
-  ["auth", "xl:col-span-3"],
-  ["hosting", "xl:col-span-4"],
-  ["tools", "xl:col-span-5"],
+  ["hosting", "xl:col-span-7"],
+  ["auth", "xl:col-span-5"],
+  ["tools", "xl:col-span-6"],
+  ["ai", "md:max-xl:col-span-2 xl:col-span-6"],
 ].map(([id, span]) => ({ category: skillCategories.find((item) => item.id === id), span }));
 
 const heroStack = [
@@ -64,8 +65,8 @@ export default function PortfolioExperience() {
               <h1 className="mt-5 text-[clamp(2.7rem,4.7vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white">
                 Muhammad <span className="block">Suliman Meer</span>
               </h1>
-              <p className="mt-5 text-[clamp(1.1rem,1.6vw,1.5rem)] font-medium tracking-tight text-cyan">
-                {me.role}, backend to deployment
+              <p className="mt-5 text-[clamp(1.1rem,1.6vw,1.5rem)] font-medium tracking-tight text-balance text-cyan">
+                {me.role}, building websites end to end
               </p>
               <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">{me.heroIntro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -119,7 +120,7 @@ export default function PortfolioExperience() {
         <section id="skills" className="section border-t border-line">
           <div className="shell">
             <h2 data-reveal className="title-xl max-w-5xl">
-              Full-stack engineering, with the hosting and DNS handled too
+              Every part of your website, handled end to end on these stacks
             </h2>
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 xl:grid-cols-12">
               {skillLayout.map(({ category, span }) => (

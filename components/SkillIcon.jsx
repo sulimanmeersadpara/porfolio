@@ -1,4 +1,4 @@
-import { FaCode, FaDatabase, FaGlobe, FaLock, FaPuzzlePiece, FaServer, FaUsers, FaWallet } from "react-icons/fa";
+import { FaBug, FaCode, FaCommentDots, FaDatabase, FaGlobe, FaLock, FaMagic, FaPuzzlePiece, FaServer, FaUsers, FaWallet } from "react-icons/fa";
 import {
   SiCloudflare,
   SiCplusplus,
@@ -54,6 +54,9 @@ const icons = {
   Postman: [SiPostman, "#ff7f50"],
   "GitHub Copilot": [SiGithubcopilot, "#ffffff"],
   "Cursor AI": [SiCursor, "#ffffff"],
+  "AI-Assisted Coding": [FaMagic, "#28dafa"],
+  "AI Debugging": [FaBug, "#36e2a1"],
+  "Prompt Writing": [FaCommentDots, "#8db8ff"],
   "Problem Solving": [FaPuzzlePiece, "#36e2a1"],
   "Team Collaboration": [FaUsers, "#28dafa"],
 };
