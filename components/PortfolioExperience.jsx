@@ -164,9 +164,9 @@ export default function PortfolioExperience() {
                         index === 0 ? "text-emerald" : "text-cyan"
                       }`}
                     >
-                      {item.period}
+                      {item.label}
                     </p>
-                    <p className="mt-2 text-[15px] text-muted">{item.location}</p>
+                    {item.location && <p className="mt-2 text-[15px] text-muted">{item.location}</p>}
                   </div>
                   <div>
                     <h3 className="title-lg">{item.organization}</h3>
@@ -233,7 +233,7 @@ export default function PortfolioExperience() {
                     <dt className="text-[15px] text-brand-soft">Education</dt>
                     <dd className="mt-1 text-lg font-semibold">{me.education.degree}</dd>
                     <dd className="text-[15px] text-muted">
-                      {me.education.institution}, {me.education.period}
+                      {me.education.institution}
                     </dd>
                   </div>
                   <div>

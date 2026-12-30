@@ -28,7 +28,6 @@ export const developerProfile = {
   education: {
     degree: "BS in Computer Science",
     institution: "University of Baltistan",
-    period: "2022 – 2025",
     fypTitle: "Sulli Shopping Center",
     fypDetail: "Full-stack Django & PostgreSQL e-commerce platform",
   },
@@ -435,11 +434,9 @@ export const contributedSitesByCompany = [
 export const journeyMilestones = [
   {
     id: "tsventures",
-    period: "Present",
-    badge: "Current Role",
+    label: "Current company",
     role: "Full Stack Developer",
     organization: "TS Ventures",
-    location: "Lahore · PK / US / CA Clients",
     summary:
       "Developing, modifying, and maintaining production web platforms across international client accounts. Stepping into established codebases to understand full system logic, shipping new features and UI enhancements, and managing domains, DNS, SSL, and hosting on Hostinger, Cloudflare, and SiteGround.",
     highlights: [
@@ -452,11 +449,9 @@ export const journeyMilestones = [
   },
   {
     id: "4xcode",
-    period: "March 2026",
-    badge: "Software House",
+    label: "Previous company",
     role: "Full Stack Developer",
     organization: "4xCode Software House",
-    location: "Lahore · UK Clients",
     logo: "/4xcode-logo.webp",
     photo: "/3302d5dd-7176-45ba-a988-a4a3050303e2 - Copy.png",
     summary:
@@ -471,8 +466,7 @@ export const journeyMilestones = [
   },
   {
     id: "uob-cs",
-    period: "2022 – 2025",
-    badge: "Education",
+    label: "Education",
     role: "BS in Computer Science",
     organization: "University of Baltistan",
     location: "Computer Science · Graduated",
